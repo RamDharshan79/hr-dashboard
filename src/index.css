@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-base: #0F0F12;
+    --color-surface: #1A1A24;
+    --color-borderline: #2A2A3A;
+    --color-muted: #6B7280;
+    --color-title: #F1F1F3;
+    --color-rowHover: #1F1F2E;
+    --color-text: #D1D5DB;
+    --color-shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  body {
+    @apply bg-base text-[var(--color-text)] transition-colors duration-500 ease-in-out antialiased font-sans selection:bg-electric selection:text-white;
+  }
+}
+
+@layer components {
+  /* Scrollbar Customization for Theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-borderline rounded-full transition-colors duration-500;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted;
+  }
+
+  /* Micro Interactions */
+  .btn-micro {
+    @apply transition-transform active:scale-[0.97];
+  }
+
+  .card-hover {
+    @apply transition-transform duration-300 hover:-translate-y-[2px];
+  }
+
+  .fade-enter {
+    animation: fade-in 200ms ease-out forwards;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Shimmer Skeleton Placeholder */
+  .skeleton {
+    @apply bg-surface border border-borderline rounded-xl overflow-hidden relative isolate;
+  }
+  .skeleton::after {
+    @apply absolute inset-0 -z-10 bg-gradient-to-r from-transparent via-white/5 to-transparent blur-sm;
+    content: '';
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  .glass-header {
+    @apply text-[11px] uppercase tracking-[0.08em] text-muted font-medium bg-transparent border-b border-borderline;
+  }
+
+  .glass-card {
+    @apply bg-surface border border-borderline shadow-soft rounded-[12px];
+  }
+
+  .glass-input {
+    @apply w-full bg-base border border-borderline rounded-[8px] px-4 py-2.5 text-[var(--color-text)] focus:outline-none focus:border-electric focus:ring-1 focus:ring-electric transition-colors placeholder:text-[var(--color-muted)];
+  }
+
+  .glass-btn-primary {
+    @apply bg-electric text-white px-5 py-2.5 rounded-[8px] font-medium hover:bg-electric/90 shadow-[0_0_12px_rgba(99,102,241,0.3)] transition-all active:scale-[0.97] flex items-center justify-center gap-2 disabled:opacity-50 border border-electric/50;
+  }
+
+  .glass-btn-secondary {
+    @apply bg-transparent text-[var(--color-text)] border border-borderline px-5 py-2.5 rounded-[8px] font-medium hover:bg-rowHover transition-all active:scale-[0.97] disabled:opacity-50;
+  }
+}
